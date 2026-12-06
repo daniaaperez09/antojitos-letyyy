@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap');
+
+:root{
+  --bg:#fbf5ea;--surface:#fffaf0;--text:#3b2a1d;--muted:#7a6552;--accent:#c8772e;--accent-ink:#fff;--line:#ecdcc3;--hero:#f3e2c4;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#4d2000;
+    --surface:#544236;
+    --text:#e78a08;
+    --muted:#e78a08;
+    --accent:#e39a4f;
+    --accent-ink:#1d1611;
+    --line:#3a2c20;
+    --hero:#2c2018;
+    color-scheme:dark}
+}
+:root[data-theme="dark"]{
+  --bg:#e7c1a6;
+  --surface:#271d16;
+  --text:#6e6456;
+  --muted:#b9a58e;
+  --accent:#e39a4f;
+  --accent-ink:#1d1611;
+  --line:#3a2c20;
+  --hero:#2c2018;
+  color-scheme:dark
+}
+html{
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  scroll-behavior:smooth
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito',system-ui,sans-serif;
+  line-height:1.6
+}
+h1,h2,h3{
+  font-family:'Fraunces',Georgia,serif;
+  line-height:1.15;
+  margin:0
+}
+.wrap{
+    font-family:'Petit Formal Script',cursive;
+  max-width:1040px;
+  margin:0 auto;
+  padding:0 20px}
+header{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:5;
+  background:var(--bg);
+  border-bottom:1px solid var(--line)
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0
+}
+.logo{
+  font-family:'Petit Formal Script',cursive;
+  font-weight:700;
+  font-size:2.8rem;
+  color:var(--text);
+  text-decoration:none
+}
+.links{
+  display:flex;
+  gap:18px;
+  align-items:center
+}
+menu{
+  align-items:center;
+  border-radius:10px;
+  padding:6px 12px;
+  background:var(--surface);
+  border:1px solid var(--line)
+}
+.links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem
+}
+.links a:hover{
+  color:var(--accent)
+}
+.cart{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border:0;
+  border-radius:999px;
+  padding:8px 16px;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer
+}
+@media(max-width:620px){.links a{display:none}}
+.hero{
+  background:var(--hero);
+  padding:64px 0
+}
+.hero .wrap{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:32px;
+  align-items:center
+}
+.hero h1{
+  font-size:clamp(2.2rem,6vw,3.6rem)
+}
+.hero p{
+  color:var(--muted);
+  font-size:1.1rem;
+  max-width:46ch
+}
+.btn{
+  display:inline-block;
+  background:var(--accent);
+  color:var(--accent-ink);
+  padding:12px 24px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;
+  margin-top:8px
+}
+.art{
+  font-size:min(38vw,11rem);
+  text-align:center;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))
+}
+@media(max-width:720px){
+  .hero .wrap{
+    grid-template-columns:1fr
+  }
+  .art{
+    order:-1;
+    font-size:6rem
+  }
+}
+section{
+  padding:56px 0
+}
+.eyebrow{
+  color:var(--accent);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.8rem
+}
+h2{
+  font-size:clamp(1.7rem,4vw,2.4rem);
+  margin:6px 0 20px
+}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:24px
+}
+.tab{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  padding:8px 16px;
+  border-radius:999px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer
+}
+.tab[aria-pressed="true"]{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border-color:var(--accent)
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:18px
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+.card .em{
+  font-size:3rem;
+  text-align:center;
+  background:var(--hero);
+  border-radius:12px;
+  padding:12px
+}
+.card h3{
+  font-size:1.1rem;
+  margin-top:6px
+}
+.card p{
+  margin:0;
+  color:var(--muted);
+  font-size:.9rem;
+  flex:1
+}
+.row{
+  display:flex;justify-content:space-between;
+  align-items:center;
+  margin-top:8px
+}
+.price{
+  font-weight:700;
+  font-size:1.1rem
+}
+.add{
+  border: 2px solid var(--accent);
+  color:var(--accent);
+  background:transparent;
+  border-radius:999px;
+  padding:6px 14px;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer
+}
+.add:hover{
+  background:var(--accent);
+  color:var(--accent-ink)
+}
+.about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about p{color:var(--muted);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.stats b{display:block;font-family:'Fraunces',Georgia,serif;font-size:2rem;color:var(--accent)}
+.stats span{color:var(--muted);font-size:.85rem}
+@media(max-width:720px){.about .wrap{grid-template-columns:1fr}}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.box li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:720px){.visit{grid-template-columns:1fr}}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;transition:transform .25s;z-index:10}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.plato {
+    max-width: 220px;
+  background: #79755e;
+  border: 2px solid #000000;
+  border-radius: 20px;      /* esquinas redondeadas */
+  overflow: hidden;         /* la foto también respeta las esquinas */
+  text-align: center;
+}
+
+.plato img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;        /* recorta la foto sin deformarla */
+}
+
+.plato h3 {
+  margin: 0;
+  padding: 12px;
+}
+
